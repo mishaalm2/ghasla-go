@@ -1,0 +1,42 @@
+# Common settings. Secrets are never stored here.
+spring:
+  application:
+    name: ghasla-go
+  profiles:
+    default: demo
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
+      hibernate.jdbc.time_zone: UTC
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jackson:
+    deserialization:
+      accept-float-as-int: false     # "2.5 bags" must be rejected, not rounded
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+  compression:
+    enabled: true
+
+logging:
+  pattern:
+    # Masks six digit values (return and authenticator codes) in every log line.
+    console: "%d{HH:mm:ss} %-5level %logger{30} - %replace(%msg){'\\b\\d{6}\\b','******'}%n%wEx"
+
+ghasla:
+  session-ttl: 12h
+  pilot-city: Jeddah
+  pilot-districts: [Al Rawdah, Al Safa, Al Zahra, Al Salamah, Al Nahdah]
+  max-code-attempts: 5
+  address-retention-days: 90
+  # Change to the real team address before showing the partner page to anyone.
+  partner-email: partners@ghaslago.test

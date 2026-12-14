@@ -1,0 +1,15 @@
+# Local classroom demo: file database, seeded accounts, authenticator codes visible on screen.
+server:
+  address: 127.0.0.1          # demo helpers must not be reachable from the network
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/ghasla-v2
+    username: sa
+    password: ""
+ghasla:
+  # DEMO KEY ONLY (test data). Production reads GHASLA_DATA_KEY from the environment.
+  data-key: "Z2hhc2xhLWdvLWRlbW8ta2V5LTMyLWJ5dGVzISEhISE="
+  demo:
+    seed: true
+    show-totp: true
+    password: "GhaslaDemo#2026"

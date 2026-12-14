@@ -1,0 +1,24 @@
+# Production: MySQL, TLS 1.2+, key and passwords from environment variables, no demo helpers.
+spring:
+  datasource:
+    url: ${DB_URL}                 # jdbc:mysql://host:3306/ghasla?sslMode=VERIFY_IDENTITY
+    username: ${DB_USER}           # least privilege account, see db/mysql-setup.sql
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: never                  # schema is applied by an administrator
+  jpa:
+    properties:
+      hibernate.connection.isolation: 2   # READ_COMMITTED
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: ${TLS_KEYSTORE}
+    key-store-password: ${TLS_KEYSTORE_PASSWORD}
+    enabled-protocols: TLSv1.3,TLSv1.2
+ghasla:
+  data-key: ${GHASLA_DATA_KEY}
+  demo:
+    seed: false
+    show-totp: false
