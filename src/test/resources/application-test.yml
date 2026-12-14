@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ghasla-test;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+ghasla:
+  data-key: "Z2hhc2xhLWdvLWRlbW8ta2V5LTMyLWJ5dGVzISEhISE="
+  demo:
+    seed: true
+    show-totp: false
+    password: "GhaslaDemo#2026"
